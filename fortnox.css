@@ -1,0 +1,253 @@
+/* Fortnox Marp Theme */
+/* @theme fortnox */
+
+@import 'default';
+
+/* Import Exo 2 font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700&display=swap');
+
+/* Color variables */
+:root {
+    --fortnox-dark-green: #003825;
+    --fortnox-bar-green: #027534;
+    --fortnox-yellow: #ffc300;
+    --fortnox-bright-green: #05db34;
+    --fortnox-white: #ffffff;
+}
+
+/* Base slide styling */
+section {
+    font-family: 'Exo 2', sans-serif;
+    background-color: var(--fortnox-white);
+    padding: 40px 60px;
+}
+
+/* ============================================
+   FOOTER STYLING (applies to all slides)
+   ============================================ */
+footer {
+    position: absolute;
+    bottom: 25px;
+    right: 40px;
+    left: auto !important;
+    width: auto !important;
+    text-align: right;
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 700;
+    font-size: 18pt;
+}
+
+/* ============================================
+   TITLE SLIDE (use class: lead)
+   ============================================ */
+section.lead {
+    background-color: var(--fortnox-dark-green);
+    color: var(--fortnox-white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+section.lead h1 {
+    font-size: 36pt;
+    font-weight: 700;
+    color: var(--fortnox-white);
+    margin: 0;
+    z-index: 10;
+}
+
+/* Decorative bars above title */
+section.lead::before {
+    content: '';
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 500px;
+    height: 10px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='10'%3E%3Crect x='0' y='0' width='160' height='10' rx='4' fill='%23027534'/%3E%3Crect x='175' y='0' width='85' height='10' rx='4' fill='%23ffc300'/%3E%3Crect x='275' y='0' width='225' height='10' rx='4' fill='%2305db34'/%3E%3C/svg%3E") no-repeat;
+}
+
+/* Decorative bars below title */
+section.lead::after {
+    content: '';
+    position: absolute;
+    bottom: 35%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 500px;
+    height: 10px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='10'%3E%3Crect x='0' y='0' width='225' height='10' rx='4' fill='%23027534'/%3E%3Crect x='240' y='0' width='85' height='10' rx='4' fill='%23ffc300'/%3E%3Crect x='340' y='0' width='160' height='10' rx='4' fill='%2305db34'/%3E%3C/svg%3E") no-repeat;
+    /* Override pagination styling for lead slides */
+    font-size: 0 !important;
+    color: transparent !important;
+}
+
+/* Fortnox logo for title slides - white text */
+section.lead footer {
+    color: var(--fortnox-white);
+}
+
+/* ============================================
+   REGULAR SLIDES
+   ============================================ */
+section:not(.lead) h1,
+section:not(.lead) h2 {
+    font-size: 28pt;
+    font-weight: 700;
+    color: var(--fortnox-dark-green);
+    margin-bottom: 20px;
+}
+
+section:not(.lead) p,
+section:not(.lead) li {
+    font-size: 14pt;
+    font-weight: 400;
+    color: #333333;
+    line-height: 1.6;
+}
+
+/* Green bullet points */
+section:not(.lead) ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+section:not(.lead) ul li {
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 10px;
+}
+
+section:not(.lead) ul li::before {
+    content: '●';
+    position: absolute;
+    left: 0;
+    color: var(--fortnox-bar-green);
+    font-size: 14pt;
+}
+
+/* Nested bullets */
+section:not(.lead) ul ul li::before {
+    content: '○';
+}
+
+/* Bottom colored bars for regular slides */
+section:not(.lead)::after {
+    content: '';
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    width: 400px;
+    height: 6px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='6'%3E%3Crect x='0' y='0' width='180' height='6' rx='3' fill='%23027534'/%3E%3Crect x='192' y='0' width='68' height='6' rx='3' fill='%23ffc300'/%3E%3Crect x='272' y='0' width='128' height='6' rx='3' fill='%2305db34'/%3E%3C/svg%3E") no-repeat;
+    /* Override pagination styling */
+    font-size: 0 !important;
+    color: transparent !important;
+}
+
+/* Fortnox logo for regular slides - green text */
+section:not(.lead) footer {
+    color: var(--fortnox-bar-green);
+}
+
+/* ============================================
+   MATH STYLING (KaTeX)
+   ============================================ */
+.katex {
+    font-size: 1.1em;
+}
+
+/* Display math - centered equations */
+section .katex-display {
+    margin: 20px 0;
+}
+
+/* Inline math styling */
+section .katex-inline {
+    color: var(--fortnox-dark-green);
+}
+
+/* ============================================
+   CODE BLOCKS
+   ============================================ */
+section code {
+    background-color: #f4f4f4;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 12pt;
+}
+
+section pre {
+    background-color: #f4f4f4;
+    padding: 15px;
+    border-radius: 5px;
+    border-left: 4px solid var(--fortnox-bar-green);
+}
+
+/* ============================================
+   TABLES
+   ============================================ */
+section table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 12pt;
+}
+
+section table th {
+    background-color: var(--fortnox-dark-green);
+    color: var(--fortnox-white);
+    padding: 10px;
+    text-align: left;
+}
+
+section table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+section table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* ============================================
+   SPECIAL CLASSES
+   ============================================ */
+
+/* Two-column layout */
+section.columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 20px;
+}
+
+section.columns h1,
+section.columns h2 {
+    grid-column: 1 / -1;
+}
+
+/* Centered content */
+section.center {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Small text utility */
+section .small {
+    font-size: 11pt;
+}
+
+/* Highlight box */
+section .highlight {
+    background-color: #e8f5e9;
+    border-left: 4px solid var(--fortnox-bar-green);
+    padding: 15px;
+    margin: 10px 0;
+}
